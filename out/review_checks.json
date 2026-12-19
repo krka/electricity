@@ -1,0 +1,240 @@
+{
+ "a_net_balance_end_TWh": -0.0,
+ "a_net_balance_end_pct_of_annual_load": -0.0001,
+ "a_max_drawdown_TWh": 834.0,
+ "a_drawdown_from": "2002-07-28",
+ "a_drawdown_to": "2023-03-08",
+ "a_range_TWh": 896.0,
+ "a_annual_balance_std_TWh": 73.0,
+ "a_worst_year": 2016,
+ "a_worst_year_TWh": -149.0,
+ "b_conditional_low_wind": [
+  {
+   "pair": "SE-ES",
+   "corr": -0.01,
+   "P_A": 0.04,
+   "P_A_given_B": 0.076,
+   "lift": 1.89
+  },
+  {
+   "pair": "SE-IT",
+   "corr": -0.02,
+   "P_A": 0.04,
+   "P_A_given_B": 0.049,
+   "lift": 1.21
+  },
+  {
+   "pair": "GB-PL",
+   "corr": 0.3,
+   "P_A": 0.073,
+   "P_A_given_B": 0.094,
+   "lift": 1.29
+  },
+  {
+   "pair": "DE-ES",
+   "corr": 0.11,
+   "P_A": 0.245,
+   "P_A_given_B": 0.356,
+   "lift": 1.45
+  },
+  {
+   "pair": "FI-PT",
+   "corr": 0.0,
+   "P_A": 0.05,
+   "P_A_given_B": 0.057,
+   "lift": 1.12
+  },
+  {
+   "pair": "SE-DE",
+   "corr": 0.31,
+   "P_A": 0.04,
+   "P_A_given_B": 0.086,
+   "lift": 2.14
+  },
+  {
+   "pair": "NL-BE",
+   "corr": 0.92,
+   "P_A": 0.221,
+   "P_A_given_B": 0.732,
+   "lift": 3.31
+  }
+ ],
+ "c_low_output_validation": [
+  {
+   "country": "SE",
+   "measured_share_low": 0.072,
+   "ninja_share_low": 0.017
+  },
+  {
+   "country": "NO",
+   "measured_share_low": 0.052,
+   "ninja_share_low": 0.013
+  },
+  {
+   "country": "DK",
+   "measured_share_low": 0.168,
+   "ninja_share_low": 0.125
+  },
+  {
+   "country": "FI",
+   "measured_share_low": 0.143,
+   "ninja_share_low": 0.043
+  },
+  {
+   "country": "DE",
+   "measured_share_low": 0.128,
+   "ninja_share_low": 0.092
+  },
+  {
+   "country": "FR",
+   "measured_share_low": 0.05,
+   "ninja_share_low": 0.061
+  },
+  {
+   "country": "GB",
+   "measured_share_low": 0.073,
+   "ninja_share_low": 0.054
+  },
+  {
+   "country": "NL",
+   "measured_share_low": 0.2,
+   "ninja_share_low": 0.14
+  },
+  {
+   "country": "BE",
+   "measured_share_low": 0.176,
+   "ninja_share_low": 0.107
+  },
+  {
+   "country": "AT",
+   "measured_share_low": 0.26,
+   "ninja_share_low": 0.175
+  },
+  {
+   "country": "PL",
+   "measured_share_low": 0.157,
+   "ninja_share_low": 0.087
+  },
+  {
+   "country": "CZ",
+   "measured_share_low": 0.159,
+   "ninja_share_low": 0.101
+  },
+  {
+   "country": "CH",
+   "measured_share_low": 0.236,
+   "ninja_share_low": 0.132
+  },
+  {
+   "country": "ES",
+   "measured_share_low": 0.051,
+   "ninja_share_low": 0.017
+  },
+  {
+   "country": "PT",
+   "measured_share_low": 0.144,
+   "ninja_share_low": 0.034
+  },
+  {
+   "country": "IT",
+   "measured_share_low": 0.306,
+   "ninja_share_low": 0.091
+  },
+  {
+   "country": "IE",
+   "measured_share_low": 0.187,
+   "ninja_share_low": 0.134
+  }
+ ],
+ "d_peak_load_GW": 467,
+ "d_vre_GW_per_1x": 1628,
+ "d_steps": [
+  {
+   "from": 0.0,
+   "to": 1.0,
+   "backup_cut_GW": 117,
+   "credit_pct_of_added_capacity": 7.2
+  },
+  {
+   "from": 1.0,
+   "to": 1.5,
+   "backup_cut_GW": 56,
+   "credit_pct_of_added_capacity": 6.9
+  },
+  {
+   "from": 1.5,
+   "to": 2.0,
+   "backup_cut_GW": 46,
+   "credit_pct_of_added_capacity": 5.7
+  }
+ ],
+ "d_curtailed_share_1.5": 36,
+ "e_sensitivity": {
+  "base": {
+   "cost": 100,
+   "vre_x": 0.75,
+   "nuclear_x": 0.3,
+   "backup_GW": 281
+  },
+  "H2 \u20ac50/MWh": {
+   "cost": 83,
+   "vre_x": 0.75,
+   "nuclear_x": 0.0,
+   "backup_GW": 378
+  },
+  "H2 \u20ac150/MWh": {
+   "cost": 105,
+   "vre_x": 0.75,
+   "nuclear_x": 0.4,
+   "backup_GW": 249
+  },
+  "H2 \u20ac250/MWh": {
+   "cost": 110,
+   "vre_x": 0.75,
+   "nuclear_x": 0.5,
+   "backup_GW": 217
+  },
+  "nuclear \u20ac5000/kW": {
+   "cost": 83,
+   "vre_x": 0.25,
+   "nuclear_x": 0.8,
+   "backup_GW": 176
+  },
+  "nuclear \u20ac12000/kW": {
+   "cost": 101,
+   "vre_x": 1.25,
+   "nuclear_x": 0.0,
+   "backup_GW": 322
+  },
+  "wind+solar \u221230%": {
+   "cost": 79,
+   "vre_x": 1.25,
+   "nuclear_x": 0.0,
+   "backup_GW": 322
+  },
+  "wind+solar +30%": {
+   "cost": 110,
+   "vre_x": 0.25,
+   "nuclear_x": 0.8,
+   "backup_GW": 176
+  },
+  "WACC 4% (all)": {
+   "cost": 71,
+   "vre_x": 0.75,
+   "nuclear_x": 0.4,
+   "backup_GW": 249
+  },
+  "WACC 10% (all)": {
+   "cost": 127,
+   "vre_x": 1.0,
+   "nuclear_x": 0.0,
+   "backup_GW": 350
+  },
+  "nuclear WACC 10%, others 7%": {
+   "cost": 101,
+   "vre_x": 1.25,
+   "nuclear_x": 0.0,
+   "backup_GW": 322
+  }
+ }
+}

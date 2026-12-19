@@ -1,0 +1,116 @@
+{
+ "a_start_full_TWh": 834,
+ "a_cyclic_TWh": 896,
+ "a_end_balance_TWh": -0.002,
+ "a_cyclic_1980-2001_TWh": 471,
+ "a_cyclic_2002-2024_TWh": 436,
+ "a_vre_mean_ratio_2002on_vs_before": 0.9813,
+ "b_validation_median_share": {
+  "measured": {
+   "below_5": 0.072,
+   "below_10": 0.175,
+   "below_15": 0.259,
+   "below_20": 0.34
+  },
+  "modelled": {
+   "below_5": 0.03,
+   "below_10": 0.126,
+   "below_15": 0.219,
+   "below_20": 0.319
+  }
+ },
+ "b_ratio_measured_over_model_below10": {
+  "SE": 4.73,
+  "NO": 5.4,
+  "DK": 1.3,
+  "FI": 4.3,
+  "DE": 1.11,
+  "FR": 0.96,
+  "GB": 1.22,
+  "NL": 1.28,
+  "BE": 1.58,
+  "AT": 1.52,
+  "PL": 1.47,
+  "CZ": 1.34,
+  "CH": 1.32,
+  "ES": 2.95,
+  "PT": 3.66,
+  "IT": 1.29,
+  "IE": 1.22
+ },
+ "c_SE_ES": {
+  "pair": "SE-ES",
+  "corr": -0.01,
+  "lift": 1.89,
+  "lift_within_month": 1.49
+ },
+ "c_uncorrelated_pairs_n": 39,
+ "c_uncorrelated_median_lift": 1.21,
+ "c_uncorrelated_median_lift_within_month": 1.11,
+ "c_share_uncorrelated_pairs_lift_above_1": 0.85,
+ "d_total_fleet_MW_in_profiles": {
+  "SE": 16063,
+  "NO": 5741,
+  "DK": 7078,
+  "FI": 6700,
+  "DE": 70303,
+  "FR": 23287,
+  "GB": 31059,
+  "NL": 10719,
+  "BE": 5419,
+  "AT": 3599,
+  "PL": 8764,
+  "CZ": 450,
+  "CH": 186,
+  "ES": 30010,
+  "PT": 5691,
+  "IT": 12488,
+  "IE": 4965
+ },
+ "d_offshore_capacity_share": 0.147,
+ "d_blended_wind_EUR_kWyr": 169,
+ "e_scenarios": {
+  "base": {
+   "cost": 100,
+   "vre_x": 0.75,
+   "nuclear_x": 0.3,
+   "backup_GW": 281,
+   "backup_TWh": 286
+  },
+  "offshore-consistent wind cost": {
+   "cost": 105,
+   "vre_x": 0.5,
+   "nuclear_x": 0.5,
+   "backup_GW": 245,
+   "backup_TWh": 253
+  },
+  "favours nuclear (nuclear \u20ac5k, H2 \u20ac250, wind/solar +30%)": {
+   "cost": 89,
+   "vre_x": 0,
+   "nuclear_x": 1.2,
+   "backup_GW": 79,
+   "backup_TWh": 29
+  },
+  "favours renewables (nuclear \u20ac12k, H2 \u20ac50, wind/solar \u221230%)": {
+   "cost": 68,
+   "vre_x": 1.0,
+   "nuclear_x": 0.0,
+   "backup_GW": 350,
+   "backup_TWh": 489
+  },
+  "middle-of-road but pricey H2 (H2 \u20ac200, offshore-consistent wind)": {
+   "cost": 113,
+   "vre_x": 0.5,
+   "nuclear_x": 0.7,
+   "backup_GW": 180,
+   "backup_TWh": 58
+  },
+  "cheap everything (nuclear \u20ac5k, H2 \u20ac50, wind/solar \u221230%)": {
+   "cost": 68,
+   "vre_x": 1.0,
+   "nuclear_x": 0.0,
+   "backup_GW": 350,
+   "backup_TWh": 489
+  }
+ }
+}

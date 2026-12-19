@@ -1,0 +1,9 @@
+region,overbuild,band,GW,TWh_per_yr
+Europe (copper plate),1.0,battery (short gaps),94.6,0.8
+Europe (copper plate),1.0,peaking (H2-OCGT),85.8,17.9
+Europe (copper plate),1.0,mid-merit (H2-CCGT),104.2,187.3
+Europe (copper plate),1.0,baseload (nuclear),65.7,285.0
+Europe (copper plate),1.5,battery (short gaps),95.0,0.5
+Europe (copper plate),1.5,peaking (H2-OCGT),112.6,20.4
+Europe (copper plate),1.5,mid-merit (H2-CCGT),86.9,112.7
+Europe (copper plate),1.5,baseload (nuclear),0.0,0.0

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheap electricity is not the same as a cheap electricity system</title>
+<style>
+  :root { --text:#222; --muted:#666; --blue:#1f5fa8; --bg:#fff; --box:#f4f6f9; --red:#c4473a; --green:#2a9d8f; --amber:#b7791f; }
+  body { font-family: Georgia, "Iowan Old Style", serif; color:var(--text); background:var(--bg);
+         max-width: 44rem; margin: 0 auto; padding: 2rem 1.2rem 5rem; line-height: 1.65; font-size: 1.1rem; }
+  h1 { font-size: 2.1rem; line-height: 1.2; margin-bottom: .3rem; }
+  h2 { margin-top: 3rem; font-size: 1.45rem; border-top: 1px solid #ddd; padding-top: 1.5rem; }
+  h2 .step { color: var(--blue); font-family: system-ui, sans-serif; font-size: .9rem; display:block; letter-spacing:.05em; text-transform: uppercase; }
+  h3 { font-size: 1.15rem; margin-top: 2rem; }
+  .sub { color: var(--muted); font-size: 1.15rem; margin-top: 0; }
+  figure { margin: 1.8rem 0; }
+  figure img { width: 100%; height: auto; }
+  figcaption { font-family: system-ui, sans-serif; font-size: .85rem; color: var(--muted); margin-top: .4rem; }
+  .recap { background: var(--box); border-left: 4px solid var(--blue); padding: .8rem 1.1rem; margin: 1.8rem 0;
+           font-family: system-ui, sans-serif; font-size: .95rem; }
+  .recap b { color: var(--blue); }
+  .box { border: 1px solid #ddd; border-radius: 6px; padding: .9rem 1.1rem; margin: 1.8rem 0; font-family: system-ui, sans-serif; font-size: .92rem; }
+  .box h4 { margin: 0 0 .5rem; font-size: 1rem; }
+  .caveat { border-left: 4px solid var(--amber); background: #fdf8ee; padding: .7rem 1rem; margin: 1.5rem 0; font-family: system-ui, sans-serif; font-size: .92rem; }
+  .claim { font-family: system-ui, sans-serif; font-size: .75rem; color: #fff; background: var(--blue);
+           border-radius: 3px; padding: 0 .35rem; vertical-align: 2px; text-decoration: none; }
+  .out { color: var(--red); font-weight: bold; } .keep { color: var(--green); font-weight: bold; }
+  table { border-collapse: collapse; width: 100%; font-family: system-ui, sans-serif; font-size: .85rem; margin: 1.2rem 0; }
+  th, td { border-bottom: 1px solid #e3e3e3; padding: .45rem .4rem; text-align: left; vertical-align: top; }
+  th { background: var(--box); }
+  .small { font-size: .9rem; color: var(--muted); }
+  code { font-size: .85em; background: var(--box); padding: 0 .25em; }
+  .verify { background: #fff3cd; }
+</style>
+</head>
+<body>
+
+<h1>Cheap electricity is not the same as a cheap electricity system</h1>
+<p class="sub">What wind, solar, nuclear and hydro each contribute to a reliable grid, and what 45 years of European weather can teach us about combining them.</p>
+
+<p class="small">Every number here comes from open data and code that can be rerun (repository linked in the methods). Markers like <span class="claim">C1</span> point to the <a href="#ledger">claims table</a> at the end, which lists the data and the assumption behind each claim, and which way that assumption probably biases the result. The table makes it possible to challenge individual assumptions and reproduce the results.</p>
+
+<div class="box">
+<h4>The short version</h4>
+<p>Wind and solar produce large amounts of low-cost electricity, but a power system also has to deliver during cold, still weeks and where demand is high. Using 45 years of European weather, we find that spreading wind across countries helps a lot. Building more wind and solar cuts the <em>fuel</em> burned by backup plants far more than it cuts the <em>number</em> of backup plants needed. Long-duration storage remains hard. Under our base cost assumptions, several mixes of wind, solar, nuclear and backup cost about the same, and changes in construction costs, interest rates and hydrogen prices change which one is cheapest. So the question isn't which technology makes the cheapest electricity on its own, but which combination delivers affordable, reliable, low-carbon electricity as a whole, and how every part of it gets financed.</p>
+</div>
+
+<!-- ============================================================ -->
+<h2><span class="step">Start here</span>A paradox</h2>
+
+<p>In 2025 Sweden exported far more electricity than it imported: about 34 TWh net (33.7 TWh according to government statistics) <a href="#ref-se" class="claim">R1</a>. The northern zones (SE1, SE2) produce much more than they use; the southern zones (SE3, SE4) use more than they produce. Sweden also had a very large number of hours with <em>negative</em> prices, when producers paid to get rid of power. In SE2, prices were below zero for 679 hours <a href="#ref-neg" class="claim verify">R2</a>.</p>
+
+<p>Meanwhile, southern Sweden regularly pays prices close to Germany's, especially on cold, still winter days.</p>
+
+<p><b>How can a country have too much electricity and expensive electricity at the same time?</b> We'll build up the answer one step at a time. Each step only uses what came before. Note that "expensive" is not the same as "running out": high prices usually mean power is scarce <em>at the margin</em>, not that the lights go out.</p>
+
+<div class="box">
+<h4>Four words we'll need</h4>
+<ul>
+<li><b>Power (GW) vs energy (TWh).</b> Power is how fast electricity flows right now; energy is how much flows over time. 1 GW running for 1,000 hours = 1 TWh.</li>
+<li><b>Capacity factor.</b> How much a power plant actually produces compared with running flat out. A wind farm at 30% produces, over a year, what it would in 30% of the hours at full power.</li>
+<li><b>Residual demand.</b> Demand minus wind and solar output, hour by hour. Positive = something else must deliver. Negative = surplus.</li>
+<li><b>Overbuild.</b> "1.5×" means wind and solar built to produce 1.5 times yearly demand <em>in energy</em> over an average year. It's not a statement about GW.</li>
+</ul>
+</div>
+
+<!-- ============================================================ -->
+<h2><span class="step">Step 1</span>Electricity must be produced at the moment it's used</h2>
+
+<p>The grid stores almost no energy. Every second, production plus imports and storage output must match consumption plus exports and storage charging. Any imbalance shows up immediately as a change in grid frequency. So "wind produced X TWh this year" hides the real question: <em>was it produced at the hours it was needed?</em></p>
+
+<figure>
+  <img src="img/01_sweden_2019.svg" alt="Sweden 2019 daily consumption vs wind power">
+  <figcaption>Measured daily averages, Sweden 2019. Source: ENTSO-E via Open Power System Data.</figcaption>
+</figure>
+
+<p>Swedish wind produced 19.5 TWh in 2019 <span class="claim">C1</span>. On its calmest day it averaged 0.33 GW, on its windiest 6.7 GW: a factor of 20. Demand follows the seasons; wind follows the weather.</p>
+
+<div class="recap"><b>So far:</b> what matters is not only how much energy is produced in a year, but whether it's there <em>every hour</em>, in the right place.</div>
+
+<!-- ============================================================ -->
+<h2><span class="step">Step 2</span>A thought experiment: Europe on wind and solar only</h2>
+
+<p>To see clearly what wind and solar can and can't do, we test the extreme case on real weather:</p>
+
+<ul>
+<li><b>17 countries:</b> Sweden, Norway, Denmark, Finland, Germany, France, the UK, the Netherlands, Belgium, Austria, Poland, Czechia, Switzerland, Spain, Portugal, Italy and Ireland. Together they use about 2,830 TWh a year, an average of 323 GW <span class="claim">C2</span>.</li>
+<li><b>45 years of weather, 1980–2024,</b> turned into hourly wind and solar output for today's technology (Renewables.ninja <a href="#ref-ninja" class="claim">R3</a>). These are <em>simulated</em> outputs from historical weather records, not 45 years of measured production. A single year would hide the rare bad winters.</li>
+<li><b>Build rule:</b> each country builds wind and solar (70/30 by energy) to produce exactly its own yearly demand in an average year. Later we build more.</li>
+<li><b>No hydro, nuclear or gas</b> for now, because we want to see the gaps something else would have to fill.</li>
+</ul>
+
+<figure>
+  <img src="img/08_residual_sorted.svg" alt="Sorted residual demand for Europe">
+  <figcaption>Every hour of an average year, sorted from biggest shortfall to biggest surplus. Europe-17, wind+solar sized to match yearly demand, unlimited transmission between countries.</figcaption>
+</figure>
+
+<p>Even though wind and solar produce as much as we use over a year, there's a shortfall in about 5,100 of the 8,760 hours <span class="claim">C3</span>. The surplus hours make up for it in energy, but not in timing.</p>
+
+<div class="recap"><b>So far:</b> matching yearly demand still leaves shortfalls in more than half of all hours, and surplus in the rest.</div>
+
+<!-- ============================================================ -->
+<h2><span class="step">Step 3</span>Spreading wind out helps, a lot</h2>
+
+<p>The obvious idea: it's always windy <em>somewhere</em>, so connect everything. What does the data say?</p>
+
+<figure>
+  <img src="img/02_correlation_distance.svg" alt="Correlation of wind vs distance">
+  <figcaption>Each dot is a pair of countries. 1 = wind always rises and falls together; 0 = no linear relation. Hourly data 1980–2024.</figcaption>
+</figure>
+
+<p>Neighbours share weather: the Netherlands and Belgium correlate at 0.92. The link fades with distance, roughly halving every 380 km <span class="claim">C4</span>. Sweden and Spain are almost uncorrelated (−0.01).</p>
+
+<p>But "uncorrelated" doesn't mean "never calm at the same time". Correlation measures the typical relationship, not the extremes. Counting directly: when Spain has almost no wind (below 10% of capacity), Sweden is also nearly calm 7.6% of the time, compared with 4.0% on an average hour. That is <b>about twice as likely as chance</b> <span class="claim">C5</span>. Part of that is shared seasonal patterns. Comparing only hours within the same calendar month, it's still about 1.5×. Across all 39 country pairs with near-zero correlation (between −0.1 and 0.1), 85% are calm together more often than chance, typically by about 10%. Sweden–Spain is one of the stronger cases, not a typical one. (These are descriptive counts. Calm hours come in multi-day spells, so they aren't independent samples and we don't claim statistical significance.) Spreading out reduces the risk of simultaneous calm; it doesn't remove it.</p>
+
+<figure>
+  <img src="img/03_spreading.svg" alt="Low-wind hours and lull lengths">
+  <figcaption>Left: hours per year when the area's wind fleet produces below 10% of capacity. Right: longest continuous spell below half the area's own average output, 1980–2024.</figcaption>
+</figure>
+
+<p>Germany alone has about 2,150 hours a year of almost no wind. Spread over all 17 countries, about 150 <span class="claim">C6</span>. Connecting countries also cuts the backup problem: with 1.5× overbuild, storage needed to never run short drops from 96 TWh (each country alone) to 39 TWh (fully connected) <span class="claim">C7</span>.</p>
+
+<div class="recap"><b>So far:</b> transmission between distant regions is very valuable. It turns many wildly varying wind farms into a much steadier whole, though simultaneous calm still happens more often than pure chance would suggest.</div>
+
+<!-- ============================================================ -->
+<h2><span class="step">Step 4</span>…but it doesn't solve winter</h2>
+
+<p>Spreading substantially reduces the deep, short dips. It does much less about long stretches when wind is <em>moderately</em> weak across the continent while winter demand is high and the sun barely rises.</p>
+
+<figure>
+  <img src="img/05_winter_2022.svg" alt="Europe Nov-Dec 2022 shortfall">
+  <figcaption>Weather of Nov–Dec 2022 applied to Europe-17 with wind+solar built to 1.5× yearly demand and unlimited transmission. Daily averages. Demand uses 2015–19 patterns, not 2022's actual demand.</figcaption>
+</figure>
+
+<p>With wind and solar built 50% larger than needed on average, the weather of 27 November to 18 December 2022 still produces three weeks of mostly shortfall. Covering it would take 39 TWh of stored energy, the worst period in all 45 years <span class="claim">C8</span>. Wind didn't stop. It ran well below normal for weeks, below what a winter demands. Large high-pressure systems are big and slow.</p>
+
+<p class="small">December 2022 also had very high real-world prices, but that was the middle of the gas crisis, with French nuclear outages. Low wind was one factor among several, so the real prices don't validate our 39 TWh figure.</p>
+
+<div class="recap"><b>So far:</b> transmission substantially reduces local and regional shortfalls, but it can't remove shortfalls that hit the whole connected area at the same time. In Europe, the long ones come in winter, when demand peaks.</div>
+
+<!-- ============================================================ -->
+<h2><span class="step">Step 5</span>What building more wind buys, and what it costs</h2>
+
+<p>If 1× isn't enough, why not build 1.5× or 2×? More wind and solar does reduce the backup needed in the worst hour. The question is how much, and at what price.</p>
+
+<figure>
+  <img src="img/06_more_wind_backup.svg" alt="Peak backup need vs overbuild">
+  <figcaption>Europe-17, unlimited transmission, worst hour 1980–2024. Orange: yearly surplus that must be stored, used or thrown away.</figcaption>
+</figure>
+
+<p>Every extra 1× of wind and solar is about 1,630 GW of turbines and panels. Each such step cuts the worst-hour backup by about 90–120 GW. Put differently, in our worst-hour test <b>each GW of wind and solar reduces the backup requirement by about 0.07 GW</b>, slowly falling to below 0.06 as more is built <span class="claim">C9</span>. That's a real contribution, but a small one per GW. (This is a simplified measure based on the single worst hour. Grid planners use probabilistic measures such as <em>effective load carrying capability</em>, which can give different numbers.) Doubling from 1× to 2× still leaves 248 GW of backup needed, about three quarters of average demand.</p>
+
+<p>But look at <em>energy</em> rather than power. Without storage, the backup plants have to produce about 490 TWh a year at 1×. At 2× they produce only about 30 TWh, a cut of 94% <span class="claim">C24</span>:</p>
+<table>
+<tr><th>Wind + solar built</th><th>Backup power needed (worst hour)</th><th>Backup energy produced per year</th></tr>
+<tr><td>1×</td><td>350 GW</td><td>~490 TWh</td></tr>
+<tr><td>2×</td><td>248 GW (−29%)</td><td>~30 TWh (−94%)</td></tr>
+</table>
+<p>Both facts matter. For emissions and fuel, extra wind and solar is enormously valuable. For infrastructure, most of the backup fleet is still needed, now running only a few hundred hours a year. That combination drives the financing question in step 10.</p>
+
+<p>Meanwhile, the surplus grows fast: from 490 TWh a year at 1× to 2,860 TWh at 2×, which is more than Europe's total consumption. At 1.5×, about a third of all wind and solar output has nowhere to go; at 2×, about half.</p>
+
+<p>And the surplus is frequently simultaneous:</p>
+
+<figure>
+  <img src="img/04_simultaneous_surplus.svg" alt="Simultaneous surplus">
+  <figcaption>1.5× overbuild. Hours per year in which a given number of countries have more wind+solar than demand.</figcaption>
+</figure>
+
+<p>In about 2,700 hours a year, at least 15 of the 17 countries are in surplus at once. Only 1–10% of any country's surplus happens while the rest of Europe is short and could take it: 7% for Sweden, 1% for Germany <span class="claim">C10</span>.</p>
+
+<h3>The consequences of overbuilding</h3>
+<p>These are not separate costs to be added up. They are different views of the same effect:</p>
+<ul>
+<li><b>Physically:</b> a third to a half of potential output is curtailed unless new uses are created (step 6), and backup capacity is still needed. Overbuilding reduces how often backup runs more than how much of it must exist.</li>
+<li><b>Economically:</b> every MWh actually used carries the cost of the curtailed ones. At 33% curtailment, wind that costs €40/MWh to generate effectively costs €60 per useful MWh.</li>
+<li><b>In the market:</b> each new farm produces in the same hours as the others, when prices are already low. This "cannibalization" is the market reflecting the lower value of extra output. It's one reason wind investment has weakened, alongside permitting, interest rates and grid connections.</li>
+<li><b>On the ground:</b> more sites, materials and grid connections.</li>
+</ul>
+<p><b>Some curtailment is sensible, though.</b> It can be cheaper to build extra wind and solar and occasionally discard output than to build enough storage to use every MWh, just as a power system keeps some plants idle most of the year. Surplus isn't the problem in itself. The question is whether extra generation is worth more than its full system cost. "Too much" also depends on demand: capacity that looks excessive against today's consumption may be useful if electrified heating, transport, industry and hydrogen production grow, especially if that new demand is flexible.</p>
+
+<div class="recap"><b>So far:</b> wind and solar add a lot of cheap energy and some firmness, with diminishing returns. Past a certain point, more of them mostly adds surplus. Wind's value depends on <em>when and where</em> it produces, not just on its cost per MWh.</div>
+
+<!-- ============================================================ -->
+<h2><span class="step">Step 6</span>Can we store the surplus?</h2>
+
+<p>Surplus that would otherwise be thrown away has a very low <em>marginal</em> value. The turbines have already been built. (That's not the same as free: if you build extra turbines <em>in order to</em> store their output, those turbines cost money. And once lots of storage competes for the surplus, its price rises.) How much storage would be needed to never run short?</p>
+
+<figure>
+  <img src="img/07_storage_needed.svg" alt="Storage needed vs overbuild">
+  <figcaption>Europe-17, unlimited transmission, lossless storage, 1980–2024. Log scale.</figcaption>
+</figure>
+
+<ul>
+<li><b>At exactly 1×: 834 TWh</b> for a store that starts full, or 896 TWh if the 45-year sequence has to repeat with the store ending where it began <span class="claim">C11</span>. Over 45 years the energy balance closes to zero, as designed. But individual years swing by about ±70 TWh, and bad years can follow each other. The store would need to bridge the worst run, a slow decline from mid-2002 to early 2023, before recovering (chart below). That's not a winter problem; it's year-to-year weather adding up. Treat the exact number as an illustration rather than a robust estimate. A running total amplifies small persistent errors, and the weather reconstruction may drift over decades. But even if each half of the record is balanced separately, about 440–470 TWh is still needed. The lesson is robust: nobody should aim for exactly 1×.</li>
+<li><b>At 1.5×: 39 TWh,</b> 95% less. A moderate surplus collapses the storage requirement, a strong argument <em>for</em> some overbuilding, even though it adds little worst-hour capacity.</li>
+<li><b>Why not batteries?</b> Mainly economics: a store this large would be filled and emptied only a few times a year, and batteries are expensive per kWh of storage, so each delivered MWh would cost a fortune (see the chart below). For scale, 39 TWh is about 26 years of today's global battery production (~1.5 TWh/yr <a href="#ref-batt" class="claim verify">R4</a>), though production keeps growing.</li>
+<li><b>Nordic hydro reservoirs hold about 120 TWh</b> <a href="#ref-hydro" class="claim verify">R5</a>. That's why the Nordics are special (step 9).</li>
+</ul>
+
+<figure>
+  <img src="img/14_cumulative_balance.svg" alt="Cumulative energy balance 1980-2024">
+  <figcaption>Running total of surplus minus shortfall, hour by hour, 1980–2024. The required storage is the gap between the high point and the later low point. Seasonal swings are the small wiggles; the big movements span many years. Caveat: part of the multi-decade shape (windier 1990s–2000s) may come from changes in the observations behind the reanalysis rather than real climate, a known issue with long reanalysis records.</figcaption>
+</figure>
+
+<p>Losses matter less than you'd think when the input is surplus. In our model even 40%-efficient storage (via hydrogen) still lowers total cost <span class="claim">C12</span>. What costs money is the storage itself, and that cost is spread over how often it's used:</p>
+
+<figure>
+  <img src="img/11_storage_cycles.svg" alt="Storage cost per MWh vs cycles">
+  <figcaption>Annualised cost of the storage volume (reservoir, tank, cavern) divided by the energy it delivers. 50-year life, 7% interest. Pumps or turbines come on top.</figcaption>
+</figure>
+
+<p>This chart only covers storage volumes of €5–50/kWh, typical of pumped hydro sites; it isn't an evaluation of every long-duration technology. A store filled and emptied once a year costs €360–3,600 for every MWh it delivers. One used 30 times a year costs a thirtieth of that, €12–120. In our model, a few TWh of pumped hydro cycling often cuts total system cost from about €102 to €92 per MWh <span class="claim">C13</span>. In our model, storage mainly replaces backup <em>fuel</em>, not backup <em>capacity</em>: the worst hours come at the end of a long lull, when the store is already empty.</p>
+
+<div class="caveat"><b>About hydrogen.</b> Hydrogen made from surplus, stored for months and burned in winter <em>is</em> seasonal storage, just chemical rather than water or batteries. Chemical storage is much cheaper per kWh of volume (salt caverns), which is why it can work seasonally where pumped hydro and batteries can't. In the cost comparison below, we simply <em>buy</em> hydrogen at an assumed €100/MWh (≈ €3.3/kg) and don't model the electrolysers, caverns and pipelines behind that price, or whether enough would be available in a Europe-wide cold spell. That's a big assumption, so we test it in step 8.</div>
+
+<div class="recap"><b>So far:</b> electricity storage that cycles often pays off. Seasonal storage only works where it's cheap per kWh: existing hydro reservoirs, and possibly hydrogen in caverns.</div>
+
+<!-- ============================================================ -->
+<h2><span class="step">Step 7</span>Three different jobs</h2>
+
+<table>
+<tr><th>Job</th><th>What it means</th><th>Good at it</th></tr>
+<tr><td><b>Energy</b></td><td>Lots of low-cost MWh over the year</td><td>Wind, solar, hydro, nuclear</td></tr>
+<tr><td><b>Firmness</b></td><td>Being available in the worst weeks, even if that's only a few hundred hours a year</td><td>Hydro reservoirs, nuclear, fuel-burning plants (gas, hydrogen, biomass), large storage, contracted demand reduction</td></tr>
+<tr><td><b>Flexibility</b></td><td>Shifting or soaking up energy over hours and days</td><td>Batteries, pumped hydro, flexible demand (heating, EV charging, electrolysis, data centres), transmission</td></tr>
+</table>
+
+<p>Wind and solar are among the lowest-cost sources of new energy, the first job. They contribute modestly to the second, and they increase the need for the third. So <b>more wind helps with energy, but past a certain share the bottleneck is firmness and flexibility.</b></p>
+
+<!-- ============================================================ -->
+<h2><span class="step">Before step 8</span>What this model can and cannot tell us</h2>
+
+<div class="caveat">
+<p><b>It can</b> show orders of magnitude, which problems are big and which are small, and how the answer shifts when assumptions change.</p>
+<p><b>It cannot</b> name "the" cheapest real system. It picks the cheapest among a limited set of options, with several simplifications:</p>
+<ul>
+<li><b>Transmission is unlimited and free.</b> This flatters wind-heavy mixes, which rely most on sharing across Europe.</li>
+<li><b>Demand doesn't react to cold.</b> 2015–19 demand patterns are reused for every weather year, so the link between cold, still weather and high demand is lost. This makes winters look easier than they are, and electrified heating would make it worse.</li>
+<li><b>The weather data smooths out calm hours.</b> Against measured production 2015–19 (corrected for fleet growth), it shows 1.1–1.6× fewer near-calm hours in most continental countries, but 3–5× fewer in Sweden, Norway, Finland, Spain and Portugal <span class="claim">C14</span>. Some of that gap is the weather model; some may be curtailment, outages and the uncertainty of estimating available capacity from peak output. Either way, lulls are likely understated, most of all in the Nordics.</li>
+<li><b>Wind costs and profiles don't fully match.</b> The wind profiles include today's offshore farms (~15% of capacity), but costs assume onshore prices. An offshore-adjusted capital cost raises wind costs ~19% (tested in step 8). Offshore's different maintenance costs and grid connections aren't modelled.</li>
+<li><b>Availability is a flat 90%</b> for nuclear, not modelled outages; turbines are assumed always available.</li>
+<li><b>Fixed choices.</b> 70/30 wind/solar everywhere; wind built where today's turbines are; hydrogen bought at a fixed price; no European hydro outside the Nordics; storage not optimised jointly with everything else.</li>
+<li><b>Reliability is simplified.</b> "Covers every simulated hour of 45 years" is not the same as real reliability planning, which also handles plant failures and weather worse than the record, and may choose to accept rare, contracted shortages.</li>
+</ul>
+<p>So read the costs below as <em>comparisons under stated assumptions</em>, not forecasts.</p>
+</div>
+
+<figure>
+  <img src="img/15_validation_low_output.svg" alt="Validation of low wind output">
+  <figcaption>Share of hours with wind output below a given fraction of available capacity, measured vs modelled, 2015–19. Median of 17 countries. Capacity estimated from a rolling 60-day peak, applied identically to both.</figcaption>
+</figure>
+
+<!-- ============================================================ -->
+<h2><span class="step">Step 8</span>Comparing strategies</h2>
+
+<p>For each strategy, we compute the yearly cost of building and running what's needed to cover every hour of the 45 years: wind, solar, nuclear, and backup that burns either hydrogen (assumed to be produced low-carbon) or gas. Nuclear amounts are given as available capacity, as a multiple of average demand (323 GW): "0.5× nuclear" = about 160 GW available.</p>
+
+<figure>
+  <img src="img/09_branches.svg" alt="Strategy cost comparison">
+  <figcaption>Europe-17, unlimited transmission. Generation and backup only (no grid or storage costs). Nuclear €8,000/kW, wind €1,300/kW, solar €600/kW, hydrogen €100/MWh, gas €35/MWh, CO₂ €80/t, 7% interest.</figcaption>
+</figure>
+
+<p><span class="out">Uneconomic here: 100% nuclear.</span> Peak demand is 467 GW, but average demand is only 323 GW. A nuclear fleet big enough for the peak (with 90% availability) runs at about 62% of its capacity on average: 323 ÷ (467 ÷ 0.9). At €136/MWh it's the most expensive option <span class="claim">C15</span>. Few people actually propose this; it's the mirror image of "only wind and solar".</p>
+
+<p><span class="out">Uneconomic here: nuclear added as a gap-filler <em>after</em> building lots of wind.</span> With wind+solar fixed at 1.5×, the cheapest amount of nuclear to add is zero <span class="claim">C16</span>. A reactor running a few hundred hours a year can't pay for itself. This answers "should we add nuclear on top of a huge wind fleet?". It doesn't answer "how much of each should we plan together?", which comes next.</p>
+
+<p><span class="out">Uneconomic here: batteries as the winter solution</span> (step 6).</p>
+
+<p><span class="keep">A political choice: gas as backup.</span> It's the cheapest option in the model (€83/MWh) but emits 108 g CO₂/kWh, about a third of an all-gas system <span class="claim">C17</span>, and it means relying on imported gas in exactly the weeks when everyone needs it.</p>
+
+<p><span class="keep">The main question: which fossil-free mix?</span></p>
+
+<figure>
+  <img src="img/10_flat_plateau.svg" alt="Flat cost plateau">
+  <figcaption>For each amount of wind+solar, the cheapest fossil-free combination of nuclear and hydrogen backup. Shaded band: within 5% of the cheapest.</figcaption>
+</figure>
+
+<p>With base assumptions, anything from about 0.5× to 1.25× wind+solar, with 0–0.7× nuclear, lands within 5% of the cheapest (~€100/MWh) <span class="claim">C18</span>. The curve is flat. A 2026 OECD/NEA study of Sweden reports the same kind of flat plateau <a href="#ref-nea" class="claim verify">R6</a>.</p>
+
+<p>But €5 on €100 is smaller than the uncertainty in almost every input. So which assumptions decide the answer?</p>
+
+<figure>
+  <img src="img/13_sensitivity.svg" alt="Sensitivity of cheapest mix to assumptions">
+  <figcaption>Cheapest fossil-free system when one assumption changes. "WACC" = interest rate on investments. Nuclear at €12,000/kW or at 10% interest gives the same result: no new nuclear.</figcaption>
+</figure>
+
+<p>Changing one assumption at a time <span class="claim">C19</span>:</p>
+<ul>
+<li><b>Wind and solar are part of every cheapest mix in these one-at-a-time tests</b>, from 0.25× (if nuclear is cheap or renewables expensive) to 1.25× (if renewables are cheap or nuclear expensive).</li>
+<li><b>Nuclear's role depends on its cost and financing.</b> At €5,000/kW it takes a large share (0.8×); at €12,000/kW, or with a 10% cost of capital, none.</li>
+<li><b>Hydrogen's price matters a lot.</b> At €50/MWh the optimum has no nuclear (€83); at €250/MWh it wants more nuclear (€110).</li>
+<li><b>Interest rates move everything.</b> Going from 4% to 10% raises the cost from €71 to €127, a bigger swing than any of the mix choices we tested.</li>
+<li><b>Offshore-adjusted wind capital costs</b> (+19%) shift the optimum to 0.5× wind+solar and 0.5× nuclear, at €105 <span class="claim">C23</span>.</li>
+</ul>
+
+<p>Real uncertainties come together, so we also changed several assumptions at once <span class="claim">C22</span>:</p>
+<table>
+<tr><th>Combined scenario</th><th>Cheapest system</th><th>Cost</th></tr>
+<tr><td>Favours nuclear: nuclear €5,000/kW, H₂ €250, wind/solar +30%</td><td>No wind/solar, nuclear 1.2× + H₂ backup</td><td>€89</td></tr>
+<tr><td>Favours renewables: nuclear €12,000/kW, H₂ €50, wind/solar −30%</td><td>Wind/solar 1.0×, no nuclear</td><td>€68</td></tr>
+<tr><td>Pricey hydrogen: H₂ €200, offshore-consistent wind</td><td>Wind/solar 0.5×, nuclear 0.7×</td><td>€113</td></tr>
+<tr><td>Everything cheap: nuclear €5,000/kW, H₂ €50, wind/solar −30%</td><td>Wind/solar 1.0×, no nuclear</td><td>€68</td></tr>
+</table>
+<p>So when assumptions line up, the cheapest system can contain no nuclear, or no wind. Which world we're in is exactly what's uncertain. Two notes. In the renewable-favourable cases, nuclear's real competitor isn't wind alone but <em>wind and solar plus cheap hydrogen backup</em>: €50/MWh is about €1.7/kg, delivered reliably in winter, which would be a major industrial achievement. Likewise, the nuclear-heavy result depends on building reactors for about €5,000/kW, which recent European projects haven't achieved.</p>
+
+<p>The results therefore don't identify a single optimal mix. Under our base assumptions, system cost is fairly insensitive to the exact wind–nuclear split. Under other plausible assumptions, one technology becomes considerably more attractive than the other. <b>The choice is decided by construction costs, financing, hydrogen and grids.</b> Every mixed strategy we tested still needs capacity that runs rarely: from about 80 GW in the nuclear-heavy case to about 350 GW in the renewables-heavy one <span class="claim">C20</span>. Only an all-nuclear system avoids it, by being the most expensive option.</p>
+
+<div class="recap"><b>So far:</b> under our base assumptions, extreme strategies are expensive and many mixed systems cost about the same. Different cost assumptions can favour very different choices, including systems without wind or without nuclear. Across the mixed strategies, rarely used firm capacity remains necessary, and someone has to pay for it.</div>
+
+<!-- ============================================================ -->
+<h2><span class="step">Step 9</span>Sweden and the Nordics</h2>
+
+<p>The Nordics have something most of Europe doesn't: large hydro reservoirs that already act as storage without pumping. When it's windy, hydro plants hold back water; when it's calm, they release it.</p>
+
+<figure>
+  <img src="img/12_nordic_hydro.svg" alt="Nordic hydro plus wind">
+  <figcaption>SE, NO, DK, FI with approximate existing hydro (52 GW of turbines, 120 TWh of reservoirs, 210 TWh/yr inflow) plus wind and solar. Simplified: average inflow every year, no internal grid limits, existing nuclear ignored.</figcaption>
+</figure>
+
+<p>In this simplified model, existing hydro plus wind and solar at about half of Nordic demand leaves only ~11 GW uncovered, in about 28 hours a year <span class="claim">C21</span>. Treat that as an illustration, not a forecast. The 120 TWh isn't a free battery: reservoir levels, spring floods, river rules, turbine limits and transmission all constrain it. Dry years (which can cut inflow by tens of TWh) coinciding with calm winters are exactly the risk the simplification leaves out. Still, the direction is clear: <b>Nordic hydro is among the most valuable firmness in Europe</b>, and neighbours lean on it.</p>
+
+<p>So why are prices high in southern Sweden? Combining the steps:</p>
+<ol>
+<li><b>Location.</b> Hydro and most wind are in the north; much of the demand is in the south. Four reactors in southern Sweden closed in 2015–2020 (Oskarshamn 1–2, Ringhals 1–2), removing roughly 3 GW of installed nuclear capacity near demand <a href="#ref-nuc" class="claim verify">R7</a>.</li>
+<li><b>Transmission.</b> North–south lines are often full. The north then gets low or negative prices (step 5), while the south relies on its own production and imports.</li>
+<li><b>Coupling to the continent.</b> The south is connected to Germany, Denmark, Poland and the Baltics. In a continent-wide lull (step 4) everyone's short at once, and southern prices are pulled towards continental ones. The Swedish Energy Agency's analysis points to the same three factors <a href="#ref-em" class="claim verify">R8</a>.</li>
+</ol>
+
+<p>So is it "just transmission"? Partly. Transmission reduces the north–south price split. It can't remove continental scarcity, and more southbound lines also bring continental prices north.</p>
+
+<h3>The options, and what each one does</h3>
+
+<table>
+<tr><th>Option</th><th>Helps with</th><th>Doesn't help with</th><th>Main risk</th></tr>
+<tr><td>More north–south transmission</td><td>North–south price split; negative prices in the north</td><td>Continental winter scarcity</td><td>Slow to build; spreads continental prices north</td></tr>
+<tr><td>Running existing nuclear longer</td><td>Firm capacity in SE3, near demand</td><td>Long-term demand growth</td><td>Upgrade costs and safety requirements (a judgement here, not modelled)</td></tr>
+<tr><td>New nuclear in the south</td><td>Firmness near demand; less dependence on lines</td><td>Prices in the next ~10 years</td><td>Construction cost and delays decide whether it's cheap or expensive (step 8)</td></tr>
+<tr><td>More onshore wind in the north</td><td>Low-cost energy</td><td>Winter firmness; the southern price problem</td><td>More negative prices in the north without more lines</td></tr>
+<tr><td>Offshore wind in the south</td><td>Energy where demand is; often steadier and somewhat differently timed than northern onshore</td><td>Long continental lulls</td><td>Cost; not modelled separately here</td></tr>
+<tr><td>Batteries in SE3/SE4</td><td>Hourly peaks, grid stability</td><td>Multi-day and multi-week lulls</td><td>Low; markets saturate quickly</td></tr>
+<tr><td>Flexible demand (heat, hydrogen industry, EVs, data centres)</td><td>Uses surplus; cuts peaks</td><td>Long cold lulls (except industry that can truly pause)</td><td>Needs price signals and contracts that are still rare</td></tr>
+</table>
+
+<p>None of these is the whole answer; they do different jobs (step 7). Two inferences seem reasonable, though our Europe-wide model doesn't include Sweden's zones, so they're qualitative. First, adding lots more northern wind without transmission, flexibility or new northern demand (such as industrial electrification) mostly adds surplus. Second, firm capacity near southern demand is valuable whichever technology provides it, though how valuable depends on exactly where. A GW in SE4 relieves different bottlenecks than a GW in SE3.</p>
+
+<p class="small">A note on transmission and prices: more north–south capacity tends to raise prices in the exporting north and lower them in the importing south. Overall it usually lowers total system cost, because more trade becomes possible. Who gains and who loses is a real political question, but it's separate from whether the line is worth building.</p>
+
+<!-- ============================================================ -->
+<h2><span class="step">Interlude</span>Cost is not price</h2>
+
+<p>Two different numbers get mixed up in the energy debate:</p>
+<ul>
+<li><b>Cost</b> is what it takes to build and run power plants, averaged over decades. Because it's an average, it's bounded: in our model, whole systems land between roughly €70 and €140 per MWh (about 75–150 öre/kWh), and near-optimal mixes differ by only about €5 (5–6 öre/kWh).</li>
+<li><b>Price</b> on the spot market is set hour by hour by the last unit needed, or by what someone will pay to avoid going without. It's a marginal price, not an average, so nothing stops it from moving by a factor of 100 within a year.</li>
+</ul>
+
+<figure>
+  <img src="img/16_cost_vs_price.svg" alt="SE3 price vs modelled system cost">
+  <figcaption>Measured SE3 day-ahead price (daily average, Nord Pool via OPSD, 2015–2020) compared with the modelled cost range of new fossil-free systems (shaded) and the difference between near-optimal mixes (dark band). €1/MWh ≈ 1.1 öre/kWh.</figcaption>
+</figure>
+
+<p>Three things stand out <span class="claim">C25</span>:</p>
+<ol>
+<li><b>Technology choice moves cost by a few öre; market conditions move prices by hundreds.</b> Choosing between near-optimal mixes shifts the average cost by about 5 öre/kWh. Spot prices in a single year range from below zero to many times the average. For households and industry, what you pay in a bad week depends far more on system design, location (SE1 vs SE4) and risk sharing than on which technology is cheapest on paper.</li>
+<li><b>Outside the crisis, Swedish prices have been below what <em>any</em> new system costs.</b> Yearly SE3 averages <a href="#ref-prices" class="claim">R9</a>:
+<table>
+<tr><th></th><th>2015–20</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th></tr>
+<tr><td>SE3, öre/kWh (excl. VAT)</td><td>~20–45</td><td>67</td><td>138</td><td>59</td><td>41</td><td>51</td></tr>
+</table>
+Except for the 2021–22 gas crisis (when a single hour in SE3 reached 851 öre/kWh), that's well under the €70–140 (75–150 öre) a new fossil-free system costs in our model. Those low prices come from hydro and nuclear plants built decades ago and long since paid off. Any <em>new</em> investment, whether wind, nuclear, grid or storage, needs either higher average prices or long-term contracts. That's part of why new wind has stalled and new nuclear needs state-backed contracts.</li>
+<li><b>Stability can be worth paying for.</b> Paying slightly more on average (a few öre) for a system with smaller price swings can be rational, like an insurance premium. It also feeds back into cost: predictable revenue lowers the interest rate on investments, and interest rates were the biggest single cost driver in step 8.</li>
+</ol>
+
+<p>Two caveats. In the long run, average prices must cover average costs, so a higher production cost does raise bills roughly one-for-one; "slightly higher" has to stay slight. And when prices spike, most of the extra money moves from consumers to producers rather than being burned up. That is a question of distribution and risk, which is what hedging, fixed-price contracts and two-way CfDs address.</p>
+
+<p class="small">For scale, the spot price is only part of a household bill. On top come the grid fee (which varies by network company), energy tax (45 öre/kWh including VAT in 2026 <a href="#ref-tax" class="claim">R10</a>) and VAT on everything.</p>
+
+<!-- ============================================================ -->
+<h2><span class="step">Step 10</span>Who pays for the cold, still week?</h2>
+
+<p>The Nordic market pays mainly per MWh. Simplified, the price each hour is set by the most expensive resource needed. In practice that can also be imports, storage, demand bids or the value hydro producers place on their water. It also has balancing markets, reserves (including frequency reserves that batteries and flexible loads already earn money from), and Sweden's strategic peak-load reserve. So availability and flexibility are paid for <em>somewhat</em>. The real question is whether this gives investors enough predictable reason to build firm capacity in a system with lots of wind and solar.</p>
+
+<p>A deeper reason: low-carbon systems change the <em>shape</em> of costs. In a fossil system, much of the cost is fuel, paid only when power is produced, so a per-MWh price fits it naturally. Wind, solar, nuclear, storage and grids are mostly paid for upfront, and then produce at almost no extra cost per MWh. Backup plants have fixed costs but produce little. (It's a generalisation: fossil plants have fixed costs too, and storage pays for charging and losses.) A market built around per-MWh prices can struggle to give such investments predictable revenue, whichever technology wins. From the steps above:</p>
+<ul>
+<li>Every mixed strategy needs firm capacity that runs only a few hundred hours a year (step 8). Paid only per MWh, it needs rare and extreme price spikes to recover its cost. Example with the model's hydrogen turbine (€55/kW-yr, 36% efficient, H₂ €100/MWh): running 200 hours a year, its fixed cost is €275 per MWh produced, plus €278 for fuel. It needs about <b>€550/MWh on average</b> in the hours it runs. At 1,000 hours, about €330. Investors find those hard to bank on, and politicians find them hard to tolerate.</li>
+<li>Correlated wind output lowers wind's own revenue (step 5). That's one reason new wind has stalled, and why the state now backs new nuclear with loans and two-way price contracts.</li>
+<li>Surplus only has value if someone's set up to use it (step 6), which needs price signals to reach consumers.</li>
+</ul>
+
+<p>There are several ways to tackle this. Each spreads costs and risks differently:</p>
+
+<table>
+<tr><th>Mechanism</th><th>Advantage</th><th>Drawback</th></tr>
+<tr><td>Energy-only market with scarcity pricing</td><td>Strong, simple signals</td><td>Volatile, uncertain revenue; politically hard</td></tr>
+<tr><td>Capacity payments</td><td>Predictable revenue for being available</td><td>Risk of buying too much</td></tr>
+<tr><td>Firmness obligations for sellers (own or contract backup, or pay for shortfalls)</td><td>Makes reliability an explicit responsibility; technology-neutral</td><td>Complex to measure and settle</td></tr>
+<tr><td>Strategic reserves</td><td>Targets rare emergencies</td><td>Can distort the market</td></tr>
+<tr><td>Long-term contracts (e.g. CfDs)</td><td>Lower financing costs</td><td>Shifts risk to consumers or the state</td></tr>
+<tr><td>Demand response and "as-available" tariffs</td><td>Avoids building for rare peaks</td><td>Needs genuinely flexible demand</td></tr>
+</table>
+
+<p>The last row deserves a mention. Consumers could choose between cheaper "as-available" power, which can be reduced in scarce hours, and pricier "firm" power for what must always run. Heat pumps, chargers and data centres could respond automatically to price or grid frequency. Interruptible industrial contracts and dynamic tariffs are early versions of this.</p>
+
+<!-- ============================================================ -->
+<h2><span class="step">Conclusion</span>Back to the paradox</h2>
+
+<p>Sweden can export large amounts of electricity over a year while some regions pay high prices in some hours. There's no contradiction: electricity has to balance in every hour and every place, not over a year or a country.</p>
+
+<p>Wind and solar provide large amounts of low-cost energy, and transmission, storage and flexible demand make them considerably more valuable. Most of the lowest-cost mixes we tested include them, and only when several assumptions favour nuclear at once does the optimum drop them. But as their share grows, each extra GW does less to cover the long, cold, still weeks, and more of its output becomes surplus. High shares of wind and solar create system-level challenges that simple generation-cost comparisons miss: curtailment, the need for complementary firm capacity, grid infrastructure and declining market value. Some overbuilding pays off, though: it slashes storage needs and backup fuel.</p>
+
+<p>A reliable system needs energy, firmness and flexibility. The Nordic hydro reservoirs are an unusually good starting point. Under our assumptions, many combinations of wind, solar, nuclear and backup cost about the same, and the ranking is decided by construction costs, interest rates, hydrogen and grids.</p>
+
+<p>So the question isn't just "more wind or more nuclear?" It's how to put together a system that delivers affordable, low-carbon electricity when and where it's needed, and how to make sure every part of it, including the part that is rarely used, actually gets paid for.</p>
+
+<!-- ============================================================ -->
+<h2 id="ledger"><span class="step">How to disagree</span>Claims table</h2>
+
+<p class="small">Each claim, its source, and the main assumption that could break it. "Bias" says whether the simplification probably makes the result look better or worse than reality. Files are in the code repository.</p>
+
+<table>
+<tr><th>#</th><th>Claim</th><th>Data / file</th><th>Key assumption · bias</th></tr>
+<tr><td>C1</td><td>Sweden wind 19.5 TWh in 2019; daily average 0.33–6.7 GW</td><td>Measured (ENTSO-E via OPSD); <code>11_article_charts.py</code></td><td>Data quality</td></tr>
+<tr><td>C2</td><td>17 countries ≈ 2,830 TWh/yr, 323 GW average, 467 GW peak</td><td>OPSD load 2015–19, within 1–4% of national statistics (Italy 8% low); <code>03_validate.py</code></td><td>No demand growth · <b>optimistic</b></td></tr>
+<tr><td>C3</td><td>At 1×, shortfall in ~5,100 h/yr</td><td><code>04_scenarios.py</code></td><td>70/30 wind/solar everywhere</td></tr>
+<tr><td>C4</td><td>Wind correlation halves every ~380 km</td><td>Renewables.ninja; <code>09_wind_correlation.py</code></td><td>National averages, today's turbine locations</td></tr>
+<tr><td>C5</td><td>Simultaneous calm SE+ES 1.9× chance (1.5× within-month) despite r ≈ 0; 85% of 39 near-uncorrelated pairs above chance within-month (median 1.11×)</td><td><code>12_review_checks.py</code>, <code>13_review2_checks.py</code></td><td>"Calm" = below 10% of capacity; reanalysis smooths calm (C14)</td></tr>
+<tr><td>C6</td><td>Low-wind hours: DE ~2,150/yr vs Europe ~150/yr</td><td><code>09_wind_correlation.py</code></td><td>Reanalysis smooths calm (C14) · <b>optimistic</b></td></tr>
+<tr><td>C7</td><td>Storage 96 TWh isolated vs 39 TWh connected, 1.5×</td><td><code>04_scenarios.py</code></td><td>Unlimited free transmission · <b>optimistic</b> for connected case</td></tr>
+<tr><td>C8</td><td>Worst episode 27 Nov–18 Dec 2022, 39 TWh</td><td><code>04_scenarios.py</code></td><td>No cold-weather demand · <b>optimistic</b></td></tr>
+<tr><td>C9</td><td>In the worst-hour test, each GW of wind+solar reduces backup by ~0.06–0.07 GW (7.2% → 5.7% as build-out grows). Not a probabilistic capacity value (ELCC)</td><td><code>12_review_checks.py</code></td><td>Worst single hour as the measure; no demand flexibility</td></tr>
+<tr><td>C10</td><td>≥15/17 countries in surplus ~2,700 h/yr; 1–10% exportable</td><td><code>09_wind_correlation.py</code></td><td>Same build rule everywhere</td></tr>
+<tr><td>C11</td><td>834 TWh at 1× (start full) / 896 TWh (cyclic); 436–471 TWh if each half of the record is balanced separately. Zero-sum 45-year balance; annual swings ±73 TWh (1 s.d.)</td><td><code>04_scenarios.py</code>, <code>13_review2_checks.py</code></td><td>Lossless; depends on record length (longer records tend to give larger values)</td></tr>
+<tr><td>C12</td><td>Even 40%-efficient storage lowers system cost</td><td><code>10_storage_value.py</code></td><td>Storage volume €5–50/kWh, site-dependent</td></tr>
+<tr><td>C13</td><td>Best storage: €102 → €92/MWh</td><td><code>10_storage_value.py</code></td><td>Dispatch without forecasts · <b>pessimistic</b> for storage</td></tr>
+<tr><td>C14</td><td>Modelled data has 1.1–1.6× fewer near-calm hours (below 10% of available capacity) than measured in most continental countries, 3–5× fewer in SE, NO, FI, ES, PT</td><td><code>13_review2_checks.py</code></td><td>Capacity proxy = rolling 60-day peak; curtailment and outages in measured data also count as "low"</td></tr>
+<tr><td>C15</td><td>100% nuclear (sized to 467 GW peak): €136/MWh, ~62% utilisation</td><td><code>06_system_cost.py</code></td><td>€8,000/kW, 7% interest, 90% availability</td></tr>
+<tr><td>C16</td><td>At fixed 1.5× wind+solar, optimal added nuclear = 0</td><td><code>06_system_cost.py</code></td><td>Nuclear assumed fully flexible · optimistic for nuclear</td></tr>
+<tr><td>C17</td><td>Gas allowed: €83/MWh, 108 g/kWh</td><td><code>06_system_cost.py</code></td><td>Gas €35/MWh, CO₂ €80/t</td></tr>
+<tr><td>C18</td><td>Flat plateau: 0.5–1.25× VRE, 0–0.7× nuclear within 5%</td><td><code>06_system_cost.py</code></td><td>Free unlimited grid · <b>favours wind-heavy</b></td></tr>
+<tr><td>C19</td><td>Sensitivities: optimum mix and cost vs H₂, nuclear, VRE costs and interest</td><td><code>12_review_checks.py</code></td><td>One factor changed at a time</td></tr>
+<tr><td>C20</td><td>Mixed strategies need ~80 GW (nuclear-heavy) to ~350 GW (renewables-heavy) of rarely used backup; all-nuclear needs none</td><td><code>06_system_cost.py</code>, <code>13_review2_checks.py</code></td><td>No demand response · <b>pessimistic</b></td></tr>
+<tr><td>C22</td><td>Combined scenarios: optimum ranges from no wind (nuclear-favourable, €89) to no nuclear (renewable-favourable, €68)</td><td><code>13_review2_checks.py</code></td><td>Four corner cases, not a full uncertainty analysis</td></tr>
+<tr><td>C23</td><td>Offshore-consistent wind cost (+19%): optimum 0.5× VRE + 0.5× nuclear, €105</td><td><code>13_review2_checks.py</code></td><td>Offshore ~15% of fleet capacity (approx. 2024 figures); offshore €3,000/kW</td></tr>
+<tr><td>C25</td><td>SE3 yearly averages: 2015–20 €20–45/MWh (hourly p1–p99 €3–70); 2021 67, 2022 138, 2023 59, 2024 41, 2025 51 öre/kWh; outside 2021–22 below modelled new-system cost</td><td><code>14_cost_vs_price.py</code> (OPSD, CC-BY) for 2015–20; published yearly averages for 2021–25 (two sources agree within 0.6 öre)</td><td>Modelled costs are for a new continental system, not Sweden specifically; 2015–20 converted at ~11 SEK/EUR</td></tr>
+<tr><td>C24</td><td>Backup energy at 1× ≈ 489 TWh/yr vs ≈ 30 TWh/yr at 2× (−94%), while backup power falls 29%</td><td><code>04_scenarios.py</code> (deficit_TWh_per_yr)</td><td>No storage, no demand flexibility</td></tr>
+<tr><td>C21</td><td>Nordics: hydro + VRE at 0.5× leaves ~11 GW, ~28 h/yr</td><td><code>07_nordic_hydro.py</code></td><td>Average inflow every year, no grid limits · <b>optimistic</b>; ignores existing nuclear · pessimistic</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2><span class="step">Methods</span>How the numbers were made</h2>
+
+<ul>
+<li><b>Weather:</b> Renewables.ninja country data, version 1.4, national hourly capacity factors 1980–2024 (MERRA-2 reanalysis, bias-corrected against real production; wind = current fleet, onshore + offshore). Leap days removed, so 45 × 8,760 = 394,200 hours. Checked against measured 2015–19 production: hourly correlation 0.87–0.97 for wind in most countries and 0.84–0.99 for solar, but fewer very-low-output hours than measured (C14).</li>
+<li><b>Demand:</b> ENTSO-E actual load 2015–19 via Open Power System Data (2020-10-06 release). The five years are cycled across the 45 weather years, aligned by weekday and scaled to the 2015–19 average.</li>
+<li><b>Storage requirement:</b> the minimum store, starting full, that covers every shortfall using only surplus (Lindley/sequent-peak recursion, multi-year, no reset at year ends). For the 1× case we also report the cyclic requirement (max minus min of the cumulative balance), which doesn't benefit from the full start.</li>
+<li><b>Transmission:</b> "connected" = unlimited lossless transmission (upper bound); "isolated" = none (lower bound).</li>
+<li><b>Costs</b> (2025 €, 7% interest unless varied):
+  <table>
+  <tr><th>Technology</th><th>Assumption</th><th>Annualised</th></tr>
+  <tr><td>Onshore wind</td><td>€1,300/kW, 25 years</td><td>€112 capital + €30 fixed O&amp;M = €142/kW-yr</td></tr>
+  <tr><td>Solar</td><td>€600/kW, 25 years</td><td>€51 + €12 = €63/kW-yr</td></tr>
+  <tr><td>Nuclear</td><td>€8,000/kW, 60 years, 90% availability</td><td>€570 + €120 = €690/kW-yr, plus €10/MWh fuel and variable O&amp;M</td></tr>
+  <tr><td>Hydrogen turbines</td><td>Open / combined cycle (€500 / €1,000/kW), 36% / 57% efficient, H₂ €100/MWh</td><td>€55 / €110 per kW-yr incl. O&amp;M</td></tr>
+  <tr><td>Gas turbines</td><td>Open cycle 38%, 0.53 t CO₂/MWh; combined cycle 58%, 0.35 t/MWh; gas €35/MWh, CO₂ €80/t</td><td>€55 / €100 per kW-yr incl. O&amp;M</td></tr>
+  <tr><td>Coal (tested, never chosen above ~€70/t CO₂)</td><td>40%, 0.85 t/MWh, coal €10/MWh</td><td>€200/kW-yr</td></tr>
+  </table>
+  Grid, balancing and ancillary services are not included. Backup is chosen with screening curves (cheapest technology for each slice of the sorted shortfall curve).</li>
+<li><b>Not modelled:</b> temperature-dependent demand, demand growth, demand flexibility, Sweden's internal zones, real hydro inflow years, European hydro outside the Nordics, nuclear minimum output, probabilistic reliability (LOLE/EENS).</li>
+<li><b>Code:</b> all scripts, labelled assumptions and outputs are in the repository. <!-- TODO: add GitHub link --></li>
+</ul>
+
+<h2><span class="step">References</span>Sources</h2>
+<ol class="small">
+<li id="ref-se">R1. Swedish net exports 2025: 33.7 TWh (Regeringskansliet); ~33.6 TWh (Energimyndigheten). <!-- VERIFY: add links --> <span class="verify">[links to be added]</span></li>
+<li id="ref-neg">R2. Negative-price hours 2025 (SE2: 679 h; Europe comparison). <!-- VERIFY: Nord Pool / ENTSO-E; define counting --> <span class="verify">[source to be linked]</span></li>
+<li id="ref-ninja">R3. Pfenninger &amp; Staffell (2016), Energy 114:1251–1265; Staffell &amp; Pfenninger (2016), Energy 114:1224–1239. Data: renewables.ninja country downloads v1.4 (CC BY-NC 4.0). Open Power System Data, time series package 2020-10-06.</li>
+<li id="ref-batt">R4. Global battery cell production ~1–2 TWh/yr (2024–25). <!-- VERIFY: IEA Global EV Outlook / BNEF --> <span class="verify">[source to be linked]</span></li>
+<li id="ref-hydro">R5. Nordic hydro reservoir capacity ~120 TWh (Sweden ~34 TWh). <!-- VERIFY --> <span class="verify">[source to be linked]</span></li>
+<li id="ref-nea">R6. OECD/NEA (2026), system cost study for Sweden. <!-- VERIFY exact title/link --> <span class="verify">[source to be linked]</span></li>
+<li id="ref-nuc">R7. Closures: Oskarshamn 2 (2015/16), Oskarshamn 1 (2017), Ringhals 2 (2019), Ringhals 1 (2020). <!-- VERIFY capacity sum ~3 GW --> <span class="verify">[capacity to be verified]</span></li>
+<li id="ref-em">R8. Energimyndigheten, analysis of price differences between Swedish bidding zones. <!-- VERIFY link --> <span class="verify">[source to be linked]</span></li>
+<li id="ref-prices">R9. 2015–2020: hourly day-ahead prices from Open Power System Data (Nord Pool data). 2021–2025 yearly SE3 averages, excl. VAT: wolta.se/elpriser/2021 … /2025 (67.2 / 138.0 / 58.9 / 41.1 / 51.2 öre/kWh); cross-checked against elen.nu (2022: 137.45) and elprisdata.se (2023–25: 59.0 / 40.9 / 51.2). SE3 peak hour 2022: 851.33 öre/kWh (elen.nu).</li>
+<li id="ref-tax">R10. Energy tax on electricity 2026: 45 öre/kWh incl. VAT. Energimarknadsinspektionen, ei.se/konsument/el/elmarknaden/energiskatt.</li>
+<li>Related literature: Kittel, Roth &amp; Schill (DIW) on European "Dunkelflaute" and long-duration storage; Ruhnau &amp; Qvist on storage requirements in Germany; Hunt et al. (2020), Nature Communications 11:947, on seasonal pumped hydro.</li>
+</ol>
+
+</body>
+</html>

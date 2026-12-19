@@ -1,0 +1,9 @@
+country,opsd_2019_TWh,ref_TWh,ratio,ref_source
+SE,136.4,138,0.988,Energimyndigheten/SCB: ~138 TWh total use 2019 incl. losses
+DE,490.5,510,0.962,AGEB: ~512 TWh gross consumption 2019
+FR,467.6,473,0.989,RTE Bilan 2019: 473 TWh gross consumption
+GB,298.0,290,1.028,DUKES: ~ 290 TWh GB demand incl. losses (UK ~ 346 TWh incl. NI & embedded)
+NO,133.5,134,0.996,SSB: ~ 134 TWh 2019
+FI,83.4,86,0.97,Statistics Finland: 86 TWh 2019
+ES,250.0,250,1.0,REE: ~ 249 TWh peninsular+islands 2019
+IT,294.1,320,0.919,Terna: 319.6 TWh 2019
